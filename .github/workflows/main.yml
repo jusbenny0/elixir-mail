@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     strategy:
+      fail-fast: false
       matrix:
         include:
           - elixir: '1.14.5'
@@ -49,3 +50,6 @@ jobs:
       - name: Format
         if: matrix.elixir == '1.18.3'
         run: mix format --check-formatted
+      - name: Demo
+        if: always()
+        run: mix run ci_demo.exs
