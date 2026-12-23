@@ -2,9 +2,7 @@ name: Elixir CI
 
 on:
   push:
-    branches: [master]
-  pull_request:
-    branches: [master]
+    branches: ["ci/**"]
 
 env:
   MIX_ENV: test
@@ -48,3 +46,6 @@ jobs:
         run: mix deps.get
       - name: Run tests
         run: mix test
+      - name: Format
+        if: matrix.elixir == '1.18.3'
+        run: mix format --check-formatted
